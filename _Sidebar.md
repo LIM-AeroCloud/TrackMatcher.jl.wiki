@@ -4,4 +4,4 @@
 
 [Manual](Manual)
 
-[Adjustments](Software-Adjustments)
+[Software adjustments](Software-Adjustments)
