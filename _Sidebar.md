@@ -1,7 +1,7 @@
-[Home](wiki/Home)
+[Home](Home)
 
-[Overview](wiki/Overview)
+[Overview](Overview)
 
-[Manual](wiki/Manual)
+[Manual](Manual)
 
-[Adjustments](wiki/Software-Adjustments)
+[Adjustments](Software-Adjustments)

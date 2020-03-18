@@ -11,6 +11,6 @@ such as ship or cloud tracks with satellite tracks.
 Contents
 --------
 
-- [Overview](wiki/Overview)
-- [Manual](wiki/Manual)
-- [Adjusting the software](wiki/Software-Adjustments)
+- [Overview](Overview)
+- [Manual](Manual)
+- [Adjusting the software](Software-Adjustments)
