@@ -22,6 +22,7 @@ _TrackMatcher_ is an open source project, where feature request can be made and
 issues reported using the GitHub issue tracking system. Pull requests with improvements
 on the software are also welcome.
 
+
 Software dependencies
 ---------------------
 
@@ -48,8 +49,13 @@ Additionally, the following packages are imported from Julia Base:
 - Logging
 
 
-Data handling
-=============
+Data Formats
+============
+
+_TrackMatcher_ uses satellite and flight-track data from various sources and calculates
+intersections between satellite and flight tracks, which are returned as `Intersection`
+data.
+
 
 Satellite data
 --------------
