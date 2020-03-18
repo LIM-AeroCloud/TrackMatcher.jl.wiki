@@ -13,4 +13,4 @@ Contents
 
 - [Overview](wiki/Overview)
 - [Manual](wiki/Manual)
-- [Adjusting the software](wiki/Software%Adjustments)
+- [Adjusting the software](wiki/Software-Adjustments)
