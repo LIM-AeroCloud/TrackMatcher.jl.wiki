@@ -1,0 +1,47 @@
+Authorship
+==========
+
+The software was written by @pb866:
+
+Peter Bräuer
+Leipzig University
+Institute of Meteorology
+Stephanstr. 3
+04178 Leipzig
+Germany
+
+email: peter.braeuer@uni-leipzig.de
+
+
+Legal information
+=================
+
+_TrackMatcher_  is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License version 3 or higher as published by
+the Free Software Foundation.  
+The _TrackMatcher_ package is distributed in the hope that it will be useful,
+but comes WITHOUT ANY WARRANTY, without even the implied warranty of merchantibility
+or fitness for a particular purpose. See the GNU General Public License for more details.  
+To obtain a copy of the GNU General Public License, write to:  
+Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+
+Although _TrackMatcher_ is free software, please, cite the the following publication
+when using the software or discuss a potential co-authorship with @pb866, when
+your work solely relies on the _TrackMatcher_ package:
+
+<span style="color:red">Bräuer et al., GMD, 2020.</span>
+
+
+Acknowledgements
+================
+
+The development of this software was made possible through funding by the
+Bundesministerium für Bildung und Forschung (BMBF) within the
+[PACIFIC Senior Research Group](https://www.bmbf.de/de/make-our-planet-great-again-9811.html)
+of the fellowship programme "Make Our Planet Great Again — German Research Initiative"
+(MOPGA-GRI).
+
+
+
+###### Navigation
+[⏪ Software Adjustments](Software-Adjustments) | [🔝 back to top](Acknowledgements)

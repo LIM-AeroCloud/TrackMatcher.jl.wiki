@@ -8,3 +8,5 @@
 - [Intersection Data](Manual/Intersection-Data)
 
 [Software adjustments](Software-Adjustments)
+
+[Acknowledgements](Acknowledgements)
