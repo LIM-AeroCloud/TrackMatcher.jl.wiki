@@ -67,5 +67,6 @@ An example script of how to apply the _TrackMatcher_ Julia package can be found 
 obtained intersections or post-process the data.
 
 
+
 ###### Navigation
-[Overview](Overview) | [back to top](Manual) | [VOLPE inventory](Manual/Input-Data/VOLPE-inventory)
+[Overview](Overview) | [back to top](Manual) | [VOLPE inventory](Manual/Input-Data/VOLPE-inventory) | [Software Adjustments](Software-Adjustments)

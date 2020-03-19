@@ -89,3 +89,8 @@ format as described in <span style="color:blue">sect. _FlightDB_</span>.
 Additional data is ignored and missing data is saved with `missing` values of data type `Missing`.
 
 For more details about the differences in the raw data of the databases, see <span style="color:blue">sect. _inventories_</span>.
+
+
+
+###### Navigation
+[Home](Home) | [back to top](Overview) | [Manual](Manual)
