@@ -11,7 +11,7 @@ Col. # | Column name | Data type | Description
   3 | Origin | String | ICAO airport code of origin
   4 | Destination | String | ICAO airport code of destination
   5 | Aircraft Type | String | String identifying the aircraft type
-  6 | Time (UTC) | DateTime | date and time of current segment; `dateformat="mm/dd/yyyy HH:MM:SS.sssm"`\*
+  6 | Time (UTC) | DateTime | date and time of current segment; `dateformat="m/d/y H:M:S"`
   7 | Latitude | Float | Latitude in degrees of current segment
   8 | Longitude | Float | Longitude in degrees of current segment
   9 | Groundspeed (knots) | Int | Groundspeed in knots of current segment
@@ -23,9 +23,7 @@ Col. # | Column name | Data type | Description
  15 | Facility Description | String | Reporting facility description
  16 | Estimated | String | Flag for estimated values (`"yes"`/`"no"`)
 
- \*m is a workaround that allows reading in microseconds; although it is not the correct format identifer for microseconds, Julia reads the formatted string without error.
-
 
 
 ###### Navigation
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ VOLPE inventory](Manual/Input-Data/VOLPE-inventory) | [🔝 back to top](Manual/Input-Data/FlightAware-archivey) | [▶ FlightAware online data](Manual/Input-Data/FlightAware-online-data) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ VOLPE inventory](Manual/Input-Data/VOLPE-Inventory) | [🔝 back to top](Manual/Input-Data/FlightAware-Archive) | [▶ FlightAware online data](Manual/Input-Data/FlightAware-Online-Data) | [⏩ Software Adjustments](Software-Adjustments)

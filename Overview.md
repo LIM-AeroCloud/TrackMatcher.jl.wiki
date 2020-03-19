@@ -75,7 +75,7 @@ Flight data
 -----------
 
 For flight track data, users can choose between three different database types:
-- VOLPE AEDT Fuel Consumption and Emissions Inventory
+- _VOLPE AEDT_ Fuel Consumption and Emissions Inventory
 - _FlightAware_ archived data
 - _FlightAware_ online data
 

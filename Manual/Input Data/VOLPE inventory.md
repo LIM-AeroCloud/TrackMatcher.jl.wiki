@@ -2,11 +2,11 @@ The VOLPE AEDT Fuel Consumption and Emissions Inventory is stored in comma-separ
 `csv` files. All flights __starting__ at one day are stored in the same file named:
 
 ```
-<M>_<D>_<Y>_SEGMENT.csv
+<m>_<d>_<y>_SEGMENT.csv
 
-<M> ... 1- or 2-digit number of the month
-<D> ... 1- or 2-digit number of the day
-<Y> ... 4-digit number of the year
+<m> ... 1- or 2-digit number of the month
+<d> ... 1- or 2-digit number of the day
+<y> ... 4-digit number of the year
 ```
 
 For the programme to perform correctly, please leave the file structure, especially
@@ -36,7 +36,7 @@ Col. # | Column name | Data type | Description
  14 | PRESSURE | Float | Air pressure in inches of mercury at start of segment
  15 | HUMIDITY | Float | Percentage of Humidity at start of segment
  16 | SPEED | Float | Speed in knots at the start of segment
- 17 | SEGMENT_TIME | DateTime | Duration of the current segment
+ 17 | SEGMENT_TIME | DateTime | Duration of the current segment; `dateformat="mm/dd/yyyy HH:MM:SS.sssm"`\*
  18 | TRACK_DISTANCE | Float | Ground Distance of current segment
  19 | THRUST | Float | Thrust in pound force at the start of segment
  20 | WEIGHT | Float | Weight in kilograms at the start of segment
@@ -51,6 +51,10 @@ Col. # | Column name | Data type | Description
  29 | H2O | Float | Grams of water produced in segment
  30 | SOX | Float | Grams of sulfur oxides produced in segment
 
+\*m is a workaround that allows reading in microseconds; although it is not the
+correct format identifer for microseconds, Julia reads the formatted string without error.
+
+
 
 ###### Navigation
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [🔝 back to top](Manual/Input-Data/VOLPE-inventory) | [▶ FlightAware archive](Manual/Input-Data/FlightAware-archive) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▲ Manual](Manual) | [🔝 back to top](Manual/Input-Data/VOLPE-Inventory) | [▶ FlightAware archive](Manual/Input-Data/FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)
