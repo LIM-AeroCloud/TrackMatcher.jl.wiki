@@ -14,3 +14,9 @@ Contents
 - [Overview](Overview)
 - [Manual](Manual)
 - [Adjusting the software](Software-Adjustments)
+- [Authorship and Legal Information](Acknowledgements)
+
+
+
+###### Navigation
+[⏩ Overview](Overview)

@@ -52,7 +52,7 @@ Various parameters exist, which allow a tolerance of a time delay between the sa
 flight overpass at the intersection, set thresholds for the data to consider for the
 calculations or control the accuracy of the results as a compromise of the performance
 of the software. All parameters that control the calculations are described in the
-[here](Manual/Intersection).  
+[here](Manual/Intersection-Data).  
 This section also describes the output format of the `Intersection` data. Spatial and
 temporal information about intersections within the given tolerance are stored in a
 struct together with the original flight and satellite data in the vicinity of the
@@ -69,4 +69,4 @@ obtained intersections or post-process the data.
 
 
 ###### Navigation
-[Overview](Overview) | [back to top](Manual) | [VOLPE inventory](Manual/Input-Data/VOLPE-inventory) | [Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [🔝 back to top](Manual) | [▶ VOLPE inventory](Manual/Input-Data/VOLPE-inventory) | [⏩ Software Adjustments](Software-Adjustments)

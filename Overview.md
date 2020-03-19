@@ -93,4 +93,4 @@ For more details about the differences in the raw data of the databases, see <sp
 
 
 ###### Navigation
-[Home](Home) | [back to top](Overview) | [Manual](Manual)
+[⏪ Home](Home) | [🔝 back to top](Overview) | [⏩ Manual](Manual)

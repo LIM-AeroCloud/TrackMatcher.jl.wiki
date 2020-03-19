@@ -9,8 +9,8 @@ The VOLPE AEDT Fuel Consumption and Emissions Inventory is stored in comma-separ
 <Y> ... 4-digit number of the year
 ```
 
-For the programme to perform correctly, please leave the file names and structure
-unchanged.
+For the programme to perform correctly, please leave the file structure, especially
+the column names, unchanged.
 
 Each database file consists of 30 columns as specified in the table below.  
 The first 2 rows in each data files contain header information with column names,
@@ -20,7 +20,7 @@ as they are not needed for the data processing.
 
 Col. # | Column name | Data type | Description
 ------:|:------------|:----------|:-----------
-  1 | FLIGHT_ID | Int | unique flight identifier
+  1 | FLIGHT_ID | Int | unique flight/database identifier
   2 | SEGMENT_NO | Int | Segment number for current record
   3 | LATITUDE | Float | Latitude in degrees at the start of segment
   4 | LONGITUDE | Float | Longitude in degrees at the start of segment
@@ -53,4 +53,4 @@ Col. # | Column name | Data type | Description
 
 
 ###### Navigation
-[Overview](Overview) | [Manual](Manual) | [back to top](Manual/Input-Data/VOLPE-inventory) | [FlightAware archive](FlightAware-archive) | [Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▲ Manual](Manual) | [🔝 back to top](Manual/Input-Data/VOLPE-inventory) | [▶ FlightAware archive](Manual/Input-Data/FlightAware-archive) | [⏩ Software Adjustments](Software-Adjustments)
