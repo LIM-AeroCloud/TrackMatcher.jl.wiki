@@ -1,0 +1,56 @@
+# Manual / Input Data
+
+Introduction
+------------
+
+_TrackMatcher_ uses CALIPSO data as provided by the
+[AERIS/ICARE Data and Services Centre](http://www.icare.univ-lille1.fr/).
+In particular, the cloud layer (`CLay`) and profile (`CPro`) data version `4.x`
+averaged over 5km are used. Both datasets can be used to calculate all intersections
+between the CALIPSO satellite and aircraft trajectories in each flight database
+and determine the occurrences of pre-existing clouds at the intersection.
+
+__It is imperative that the folder structure and naming scheme of the folders/files
+are kept as provided by the
+[AERIS/ICARE Data and Services Centre](http://www.icare.univ-lille1.fr/)
+to ensure the _TrackMatcher_ software works as intended and without failure.__
+
+The following naming convention is used:
+
+```
+[333m/01km/05km][CLay/CPro].v4.<xx>/<yyyy>/<yyyy>_<mm>_<dd>/CAL_LID_L2_[333m/01km/05km][CLay/CPro]-Standard-V4-<xx>.<yyyy>-<mm>-<dd>T<HH>-<MM>-<SS>ZN.hdf
+
+where
+[333m/01km/05km] ... horizontal averaging (tested for 05km)
+[CLay/CPro] ........ product type (tested for cloud layers and profiles)
+<xx> ............... subversion of the analysis product (tested for 4.10 and 4.20)
+<yyyy> ............. 4-digit year
+<mm> ............... 2-digit number of month
+<dd> ............... 2-digit number of day
+<HH> ............... 2-digit number of hour
+<MM> ............... 2-digit number of minute
+<SS> ............... 2-digit number of second
+```
+
+Data Format
+-----------
+
+CALIPSO data are provided as `HDF4` files, which provide granules for each day
+in a separate folder. To read `HDF4` files, _TrackMatcher_ currently uses `MATLAB`
+and the `MATLAB` package. Therefore, a lincensed `MATLAB` needs to be installed,
+when using _TrackMatcher_.
+
+For the calculation of the intersections, only `Latitude`, `Longitude`, and the
+`Profile_UTC_Time` are needed. The occurrence of pre-existing cirrus clouds can
+be checked with the `Extinction_Coefficient_532` and the `Atmospheric_Volume_Description`
+for the `CPro` data, and the `Feature_Classification_Flags` together with the
+`Layer_Top_Altitude`/`Layer_Base_Altitude` for the `CLay` data.
+
+Additional CALIPSO will be stored in future versions of _TrackMatcher_ as regarded
+useful for further analysis and as time permits implementation.
+
+
+
+###### Navigation
+[🏠 Home](Home) | [🔝 back to top](CALIPSO-Data)  
+[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ FlightAware online data](FlightAware-Online-Data) | [⏩ Software Adjustments](Software-Adjustments)
