@@ -1,3 +1,5 @@
+# Manual / Input Data
+
 The VOLPE AEDT Fuel Consumption and Emissions Inventory is stored in comma-separated
 `csv` files. All flights __starting__ at one day are stored in the same file named:
 
@@ -57,4 +59,4 @@ correct format identifer for microseconds, Julia reads the formatted string with
 
 
 ###### Navigation
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [🔝 back to top](Manual/Input-Data/VOLPE-Inventory) | [▶ FlightAware archive](Manual/Input-Data/FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [🔝 back to top](VOLPE-Inventory) | [⏪ Overview](Overview) | [▲ Manual](Manual) | [▶ FlightAware archive](FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)

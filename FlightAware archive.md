@@ -1,3 +1,5 @@
+# Manual / Input Data
+
 The FlightAware archive is stored in comma-separated `csv` files.
 Each database file consists of 16 columns as specified in the table below.  
 For the programme to perform correctly, please leave the file structure, especially
@@ -26,4 +28,4 @@ Col. # | Column name | Data type | Description
 
 
 ###### Navigation
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ VOLPE inventory](Manual/Input-Data/VOLPE-Inventory) | [🔝 back to top](Manual/Input-Data/FlightAware-Archive) | [▶ FlightAware online data](Manual/Input-Data/FlightAware-Online-Data) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [🔝 back to top](FlightAware-Archive) | [⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ VOLPE inventory](VOLPE-Inventory) | [▶ FlightAware online data](FlightAware-Online-Data) | [⏩ Software Adjustments](Software-Adjustments)

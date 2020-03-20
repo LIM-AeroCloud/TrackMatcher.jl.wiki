@@ -1,5 +1,5 @@
 Authorship
-==========
+----------
 
 The software was written by @pb866:
 
@@ -14,7 +14,7 @@ email: peter.braeuer@uni-leipzig.de
 
 
 Legal information
-=================
+-----------------
 
 _TrackMatcher_  is free software; you can redistribute it and/or modify it under
 the terms of the GNU General Public License version 3 or higher as published by
@@ -33,7 +33,7 @@ your work solely relies on the _TrackMatcher_ package:
 
 
 Acknowledgements
-================
+----------------
 
 The development of this software was made possible through funding by the
 Bundesministerium für Bildung und Forschung (BMBF) within the

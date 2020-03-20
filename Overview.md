@@ -1,8 +1,7 @@
 Software details
-================
+----------------
 
-Software availability and installation
---------------------------------------
+### Software availability and installation
 
 _TrackMatcher_ is written Julia and tested against the latest long-term support (LTS, currently version `1.0.5`) and the latest stable release (version `1.4.0` for _TrackMatcher_ version `0.1.x`). The software can be installed as unregistered Julia package with
 
@@ -23,16 +22,15 @@ issues reported using the GitHub issue tracking system. Pull requests with impro
 on the software are also welcome.
 
 
-Software dependencies
----------------------
+### Software dependencies
 
-### External software
+#### External software
 
 The _TrackMatcher_ software uses _MATLAB_ as dependency (tested against version 2016 and
 2019a) for the flight track interpolation with the PCHIP method and reading HDF4 files.
 However, PCHIP is also available in Python's SciPy package and the software should be easily adjustable to use this open source software. Pull requests with any updates are welcome.
 
-### Julia packages
+#### Julia packages
 
 The following packages/package versions are used in _TrackMatcher_:
 - CSV (v0.5.25)
@@ -50,15 +48,14 @@ Additionally, the following packages are imported from Julia Base:
 
 
 Data Formats
-============
+------------
 
 _TrackMatcher_ uses satellite and flight-track data from various sources and calculates
 intersections between satellite and flight tracks, which are returned as `Intersection`
 data.
 
 
-Satellite data
---------------
+### Satellite data
 
 _TrackMatcher_ uses CALIOP lidar measurements onboard the CALIPSO satellite as
 provided by the [AERIS/ICARE Data and Services Centre](http://www.icare.univ-lille1.fr/).
@@ -71,8 +68,7 @@ Further switches, e.g. for the occurrences of clouds, will be added as well as m
 fields to store satellite and/or flight data.
 
 
-Flight data
------------
+### Flight data
 
 For flight track data, users can choose between three different database types:
 - _VOLPE AEDT_ Fuel Consumption and Emissions Inventory
@@ -93,4 +89,4 @@ For more details about the differences in the raw data of the databases, see <sp
 
 
 ###### Navigation
-[⏪ Home](Home) | [🔝 back to top](Overview) | [⏩ Manual](Manual)
+[🏠 Home](Home) | [🔝 back to top](Overview) | [⏩ Manual](Manual)

@@ -1,5 +1,7 @@
+# Manual / Input Data
+
 Motivation
-==========
+----------
 
 As databases with tracked flight data are expensive, a third option is included
 in _TrackMatcher_, where input data can be obtained from the
@@ -14,7 +16,7 @@ stored as a tab-separated table with the columns as given below.
 
 
 Data Format
-===========
+-----------
 
 FlightAware online data are stored in `.dat` or `.txt` text files with 10
 tab-separated columns as givin in the below table. The following naming convention
@@ -53,7 +55,7 @@ for lower versions, time is calculated manually from the input string.
 
 
 Further input formats
-=====================
+---------------------
 
 If the web contents have been saved to Microsoft Excel files, a
 [Julia package](https://github.com/pb866/xls2txt.git) with conversion tool
@@ -71,4 +73,4 @@ checked.
 
 
 ###### Navigation
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ FlightAware archive](Manual/Input-Data/FlightAware-Archive) | [🔝 back to top](Manual/Input-Data/FlightAware-Online-Data) | [▶ CALIPSO data](Manual/Input-Data/CALIPSO-Data) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [🔝 back to top](FlightAware-Online-Data) | [⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ FlightAware archive](FlightAware-Archive) |  [▶ CALIPSO data](CALIPSO-Data) | [⏩ Software Adjustments](Software-Adjustments)
