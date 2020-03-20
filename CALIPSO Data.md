@@ -47,7 +47,8 @@ for the `CPro` data, and the `Feature_Classification_Flags` together with the
 `Layer_Top_Altitude`/`Layer_Base_Altitude` for the `CLay` data.
 
 Additional CALIPSO will be stored in future versions of _TrackMatcher_ as regarded
-useful for further analysis and as time permits implementation.
+useful for further analysis and as time permits implementation. Current CALIPSO
+data stored are explained in detail in the [next section](Data-Processing).
 
 
 
