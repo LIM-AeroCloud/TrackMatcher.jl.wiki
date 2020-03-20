@@ -8,7 +8,7 @@ The current version of _TrackMatcher_ is able to process input data from the
 following flight database sources, which are described in detail in the following
 subsections (follow the link):
 
-- [VOLPE AEDT Fuel Consumption and Emissions Inventory](Manual/Input-Data/VOLPE-Inventory)
+- [VOLPE AEDT Fuel Consumption and Emissions Inventory](Manual/Input%20Data/VOLPE-Inventory)
 - [FlightAware Archive](Manual/Input-Data/FlightAware-Archive)
 - [FlightAware Online Data](Manual/Input-Data/FlightAware-Online-Data)
 
