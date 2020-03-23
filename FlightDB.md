@@ -44,6 +44,11 @@ In `FlightDB`, data is stored to the fields `inventory`, `archive`, and `onlineD
 as Vectors of `FlightData`. Additional information is saved in the `metadata` as
 indicated in the [schematic](FIG/DB.jpg) of the last [section](Data-Processing).
 
+In each FlightData with information of the individual flights, relevant time-resolved
+variables are stored in a `DataFrame` as field `data`. Relevant data regarding the
+overall information of the flight is stored in the `metadata` of `FlightData`
+as shown in the [schematic](FIG/DB.jpg) [before](Data-Processing).
+
 
 ___EXAMPLE:___
 

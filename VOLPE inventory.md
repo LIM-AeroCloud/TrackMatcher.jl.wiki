@@ -54,7 +54,7 @@ Col. # | Column name | Data type | Description
  30 | SOX | Float | Grams of sulfur oxides produced in segment
 
 \*m is a workaround that allows reading in microseconds; although it is not the
-correct format identifer for microseconds, Julia reads the formatted string without error.
+correct format identifier for microseconds, Julia reads the formatted string without error.
 
 
 
