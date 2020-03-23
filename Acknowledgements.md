@@ -1,7 +1,7 @@
 Authorship
 ----------
 
-The software was written by @pb866:
+The software was written by [@pb866](https://github.com/pb866):
 
 Peter Bräuer
 Leipzig University
@@ -25,9 +25,10 @@ or fitness for a particular purpose. See the GNU General Public License for more
 To obtain a copy of the GNU General Public License, write to:  
 Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-Although _TrackMatcher_ is free software, please, cite the the following publication
-when using the software or discuss a potential co-authorship with @pb866, when
-your work solely relies on the _TrackMatcher_ package:
+Although _TrackMatcher_ is free software, please, cite the following publication
+when using the software or discuss a potential co-authorship with
+[@pb866](https://github.com/pb866), when your work solely relies on the
+_TrackMatcher_ package:
 
 <span style="color:red">Bräuer et al., GMD, 2020.</span>
 
