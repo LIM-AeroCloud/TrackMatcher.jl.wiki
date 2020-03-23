@@ -8,8 +8,18 @@ Julia structs with a unified format as depicted in the schematic below.
 
 ![Database structure](FIG/DB.jpg)
 
+Filled circles of fields in structs of the above schematic indicate that these
+fields are mandatory. They are needed to compute the intersections between flight
+and satellite trajectories.
+
+The database structs can be instantiated by handing over the data to every field.
+Simple checks will be ensured that the data is correct. However, convenience constructors
+exists to exist loading the data as explained in the following sections:
+
+- [Flight database](FlightDB)
+- [Satellite database](SatDB)
 
 
 ###### Navigation
 [🏠 Home](Home) | [🔝 back to top](Data-Processing)  
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ CALIPSO data](CALIPSO-Data) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Adjustments](Software-Adjustments)
