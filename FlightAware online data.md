@@ -73,5 +73,5 @@ checked.
 
 
 ###### Navigation
-[🏠 Home](Home) | [🔝 back to top](FlightAware-Online-Data)  
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ FlightAware archive](FlightAware-Archive) |  [▶ CALIPSO data](CALIPSO-Data) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-Online-Data)  
+[⏪ Overview](Overview) | [◀ FlightAware archive](FlightAware-Archive) |  [▶ CALIPSO data](CALIPSO-Data) | [⏩ Software Adjustments](Software-Adjustments)

@@ -21,5 +21,5 @@ exists to exist loading the data as explained in the following sections:
 
 
 ###### Navigation
-[🏠 Home](Home) | [🔝 back to top](Data-Processing)  
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Data-Processing)  
+[⏪ Overview](Overview) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Adjustments](Software-Adjustments)

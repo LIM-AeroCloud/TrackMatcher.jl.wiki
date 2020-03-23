@@ -87,5 +87,5 @@ data1 = FlightDB("a1o3", "FlightAware/archive", "VOLPE", "FlightAware/onlineData
 
 
 ###### Navigation
-[🏠 Home](Home) | [🔝 back to top](Data-Processing)
-[⏪ Overview](Overview) | [▲ Data Processing](Data-Processing) | [▶ SatDB](SatDB) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](Data-Processing)  
+[⏪ Overview](Overview) | [▶ SatDB](SatDB) | [⏩ Software Adjustments](Software-Adjustments)

@@ -53,5 +53,5 @@ data stored are explained in detail in the [next section](Data-Processing).
 
 
 ###### Navigation
-[🏠 Home](Home) | [🔝 back to top](CALIPSO-Data)  
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [◀ FlightAware online data](FlightAware-Online-Data) | [▶ Data Processing](Data-Processing) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](CALIPSO-Data)  
+[⏪ Overview](Overview) | [◀ FlightAware online data](FlightAware-Online-Data) | [▶ Data Processing](Data-Processing) | [⏩ Software Adjustments](Software-Adjustments)

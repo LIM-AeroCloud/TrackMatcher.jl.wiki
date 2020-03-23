@@ -12,5 +12,5 @@ package.
 
 
 ###### Navigation
-[🏠 Home](Home) | [⏪ Overview](Overview)  
-[▲ Manual](Manual) | [▶ VOLPE inventory](Manual/Input-Data/VOLPE-Inventory) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](Input-Data)  
+[⏪ Overview](Overview) | [▶ VOLPE inventory](Manual/Input-Data/VOLPE-Inventory) | [⏩ Software Adjustments](Software-Adjustments)

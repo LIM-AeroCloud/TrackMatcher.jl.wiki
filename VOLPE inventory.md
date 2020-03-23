@@ -59,5 +59,5 @@ correct format identifer for microseconds, Julia reads the formatted string with
 
 
 ###### Navigation
-[🏠 Home](Home) | [🔝 back to top](VOLPE-Inventory)  
-[⏪ Overview](Overview) | [▲ Manual](Manual) | [▶ FlightAware archive](FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](VOLPE-Inventory)  
+[⏪ Overview](Overview) | [▶ FlightAware archive](FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)
