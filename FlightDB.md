@@ -54,40 +54,49 @@ ___EXAMPLE:___
 
 Assume the following folder structure for all your database files:
 
-- `VOLPE`
-  - `year1`
-  - `year2`
-- `FlightAware`
-  - `archive` with subfolders for `route1`, `route2` and `route3`
-  - `onlineData1`
-  - `onlineData2`
+- `Data`
+  - `VOLPE1`
+  - `VOLPE2`
+  - `FlightAware`
+    - `archive`
+    - `online`
 
-VOLPE data is stored in the `VOLPE` folder arranged by year. A `FlightAware` folder
-exists with a subfolder `archive`, where data is stored in subfolders for every route,
-while online data for 2 different routes is directly saved in the `FlightAware` folder.
+VOLPE data is stored as `csv` files in 2 folders in the `Data` folder:
+`Data/VOLPE1` and `Data/VOLPE2`. `FlightAware` data is split
+into 2 subfolders for the `archive` and `online` data.
 
-As `FlightDB` searches recursively, you can give it the directory `VOLPE` to load
-load all the data from `year1` and `year2`. For the archived FlightAware data, you
-can give the folder path `FlightAware/archive`.  
-As all data in all subfolders must be of the specified database type, you cannot
-pass the `FlightAware` directory to `FlightDB` to load online data. Instead, you must
-give each folder separately to ensure, the archived data is not misinterpreted as
-online data: `FlightAware/onlineData1`, `FlightAware/onlineData2`.
+As `FlightDB` searches recursively for data files in all subfolders, it is enough
+to specify the top folder of a directory, if no other data files with the same
+file extension exist in that folder.  
+As both the VOLPE and FlightAware archive use `csv` files, you need to specify the
+full path for VOLPE data and hand over both directories `Data/VOLPE1` and
+`Data/VOLPE2` separately. For the different FlightAware
+archives, it is not necessary to list the subfolders as the archived data uses
+`csv` files while the online data uses text files with the `.dat` or `.txt` extension.
+Therefore, it is sufficient to use `Data/FlightAware` as directory for both
+datasets. Nevertheless, 2 entries are needed as the number of directories must
+match the characters in the string specifying the database types.  
+However, for performance reasons it can be useful to specify the subfolders
+if the remaining data folders hold a lot of subfolders and files as `FlightDB` will
+search all those subfolders and files for possible data files.
 
-Thus, you can load your data with one of the following commands:
+Thus, you can load your data with one of the following commands, the first one
+using the letter notation and minimum path requirements and the latter one using
+number notation and optimal path specifications.
 
 ```julia
-data1 = FlightDB("iaoo", "VOLPE", "FlightAware/archive", "FlightAware/onlineData1", "FlightAware/onlineData2")
-data1 = FlightDB("1233", "VOLPE", "FlightAware/archive", "FlightAware/onlineData1", "FlightAware/onlineData2")
+data1 = FlightDB("iiao", "Data/VOLPE1", "Data/VOLPE2", "Data/FlightAware", "Data/FlightAware")
+data2 = FlightDB("1123", "Data/VOLPE1", "Data/VOLPE2", "Data/FlightAware/archive", "Data/FlightAware/online")
 ```
 
 In fact, you could also mix the number and character notations, although, for clarity,
-it is advised to stick to one of the two nomenclatures. Also, the order of directories
-must not be in the order of the fields in the `FlightDB` struct, it is only important
-that the order of the directories is the same as the identifiers in the first `String`.
+it is advised to stick to one of the two nomenclatures. Furthermore, the order of
+directories must not be in the order of the fields in the `FlightDB` struct, it is
+only important that the order of the directories is the same as the identifiers
+in the first `String`.
 
 ```julia
-data1 = FlightDB("a1o3", "FlightAware/archive", "VOLPE", "FlightAware/onlineData2", "FlightAware/onlineData1")
+data = FlightDB("o2i1", "Data/FlightAware/online", "Data/FlightAware/archive", "Data/VOLPE1", "Data/VOLPE2")
 ```
 
 
