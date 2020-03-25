@@ -166,4 +166,4 @@ time of the aircraft or satellite at the intersection and the closest measuremen
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Intersection-Data)  
-[⏪ Overview](Overview) | [◀ SatDB](SatDB) | [⏩ Software Details](Software-Details-and-)
+[⏪ Overview](Overview) | [◀ SatDB](SatDB) | [⏩ Software Details](Software-Details-and-Adjustments)
