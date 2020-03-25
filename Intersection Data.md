@@ -87,8 +87,11 @@ Format of output data
 ---------------------
 
 `Intersection` has 3 data fields `data`, `tracked`, and `accuracy`, and an additional
-`metadata` field. The data fields consist of a `DataFrame` with the contents explained
-below.
+`metadata` field as depicted in the schematic below. The data fields consist of a
+`DataFrame` with the contents explained in the following.
+
+![Structure of Intersection data](FIG/Intersection.jpg)
+
 
 ### Intersection.data
 
