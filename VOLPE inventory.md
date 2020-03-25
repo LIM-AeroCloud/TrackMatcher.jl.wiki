@@ -60,4 +60,4 @@ correct format identifier for microseconds, Julia reads the formatted string wit
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](VOLPE-Inventory)  
-[⏪ Overview](Overview) | [▶ FlightAware archive](FlightAware-Archive) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▶ FlightAware archive](FlightAware-Archive) | [⏩ Software Details](Software-Details-and-Adjustments)

@@ -81,10 +81,10 @@ https://flightaware.com/ can be copied to text files and is subsequently process
 by the programme.
 
 Despite different database formats, all flight data are stored in the same `FlightData`
-format as described in <span style="color:blue">sect. _FlightDB_</span>.
+format as described in [the FlightDB section](FlightDB).
 Additional data is ignored and missing data is saved with `missing` values of data type `Missing`.
 
-For more details about the differences in the raw data of the databases, see <span style="color:blue">sect. _inventories_</span>.
+For more details about the differences in the raw data of the databases, see [here](Input=Data).
 
 
 

@@ -22,4 +22,4 @@ exists to exist loading the data as explained in the following sections:
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Data-Processing)  
-[⏪ Overview](Overview) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Details](Software-Details-and-Adjustments)

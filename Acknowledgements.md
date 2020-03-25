@@ -46,4 +46,4 @@ of the fellowship programme "Make Our Planet Great Again — German Research Ini
 
 ###### Navigation
 [🏠 Home](Home) | [🔝 back to top](Acknowledgements)  
-[⏪ Software Adjustments](Software-Adjustments)
+[⏪ Software Details](Software-Adjustments)

@@ -13,6 +13,6 @@
   - [Satellite Data](SatDB)
 - [Intersection Data](Intersection-Data)
 
-[Software adjustments](Software-Adjustments)
+[Software Details](Software-Details-and-Adjustments)
 
 [Acknowledgements](Acknowledgements)

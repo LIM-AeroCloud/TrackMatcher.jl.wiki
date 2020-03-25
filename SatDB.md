@@ -17,7 +17,7 @@ with the keyword argument `remarks`.
 Instantiate `SatDB` with:
 
 ```julia
-SatDB(folders::String...; remarks=nothing) -> SatDB struct
+SatDB(folders::String...; remarks=nothing) -> struct SatDB
 ```
 
 Data will be loaded to the fields `CLay` and `CPro` depending on the data type
@@ -29,4 +29,4 @@ A [schematic](FIG/DB.jpg) of the data structure can be found on the [data proces
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](SatDB)  
-[⏪ Overview](Overview) | [◀ FlightDB](FlightDB) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [◀ FlightDB](FlightDB) | [▶ Intersection data](Intersection Data) | [⏩ Software Details](Software-Details-and-Adjustments)

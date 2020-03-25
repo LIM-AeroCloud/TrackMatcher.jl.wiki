@@ -69,4 +69,4 @@ obtained intersections or post-process the data.
 
 ###### Navigation
 [🏠 Home](Home) | [▼ Input Data](Input-Data) | [🔝 back to top](Manual)  
-[⏪ Overview](Overview) | [▶ VOLPE inventory](VOLPE-Inventory) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▶ VOLPE inventory](VOLPE-Inventory) | [⏩ Software Details](Software-Details-and-Adjustments)

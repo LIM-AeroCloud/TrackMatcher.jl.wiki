@@ -29,4 +29,4 @@ Col. # | Column name | Data type | Description
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-Archive)  
-[⏪ Overview](Overview) | [◀ VOLPE inventory](VOLPE-Inventory) | [▶ FlightAware online data](FlightAware-Online-Data) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [◀ VOLPE inventory](VOLPE-Inventory) | [▶ FlightAware online data](FlightAware-Online-Data) | [⏩ Software Details](Software-Details-and-Adjustments)

@@ -22,7 +22,7 @@ online data) and load the data from these files. __Therefore, it is important th
 all the files in the given directory are of the specified database type.__
 
 ```julia
-FlightDB(DBtype::String, folder::Union{String, Vector{String}}...; altmin::Int=15_000, remarks=nothing, odelim::Union{Nothing,Char,String}=nothing) -> FlightDB struct
+FlightDB(DBtype::String, folder::Union{String, Vector{String}}...; altmin::Int=15_000, remarks=nothing, odelim::Union{Nothing,Char,String}=nothing) -> struct FlightDB
 ```
 
 Vararg `folder` needs as many entries as there are characters
@@ -50,7 +50,8 @@ overall information of the flight is stored in the `metadata` of `FlightData`
 as shown in the [schematic](FIG/DB.jpg) [before](Data-Processing).
 
 
-___EXAMPLE:___
+Examples
+--------
 
 Assume the following folder structure for all your database files:
 
@@ -109,4 +110,4 @@ archive = FlightDB("ao", "Data/FlightAware/archive", "Data/FlightAware/online", 
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](FlightDB)  
-[⏪ Overview](Overview) | [▶ SatDB](SatDB) | [⏩ Software Adjustments](Software-Adjustments)
+[⏪ Overview](Overview) | [▶ SatDB](SatDB) | [⏩ Software Details](Software-Details-and-Adjustments)
