@@ -29,4 +29,4 @@ A [schematic](FIG/DB.jpg) of the data structure can be found on the [data proces
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](SatDB)  
-[⏪ Overview](Overview) | [◀ FlightDB](FlightDB) | [▶ Intersection data](Intersection Data) | [⏩ Software Details](Software-Details-and-Adjustments)
+[⏪ Overview](Overview) | [◀ FlightDB](FlightDB) | [▶ Intersection data](Intersection-Data) | [⏩ Software Details](Software-Details-and-Adjustments)
