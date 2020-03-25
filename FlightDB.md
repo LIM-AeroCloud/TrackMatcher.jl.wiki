@@ -99,7 +99,14 @@ in the first `String`.
 data = FlightDB("o2i1", "Data/FlightAware/online", "Data/FlightAware/archive", "Data/VOLPE1", "Data/VOLPE2")
 ```
 
+You can, of course, load only subsets and use keyword arguments to refine the
+data loading and attach comments or additional data:
+
+```julia
+archive = FlightDB("ao", "Data/FlightAware/archive", "Data/FlightAware/online", odelim='\t', altmin=18_000, remarks="FlightAware data only")
+```
+
 
 ###### Navigation
-[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](Data-Processing)  
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](FlightDB)  
 [⏪ Overview](Overview) | [▶ SatDB](SatDB) | [⏩ Software Adjustments](Software-Adjustments)
