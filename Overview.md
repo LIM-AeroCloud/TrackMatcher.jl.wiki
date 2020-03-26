@@ -1,3 +1,6 @@
+# [Home](Home)
+
+
 Software details
 ----------------
 
@@ -12,6 +15,10 @@ pkg> instantiate
 pkg> ← (backspace)
 julia> import TrackMatcher
 ```
+
+Julia needs to be linked to MATLAB, if MATLAB is not installed in the
+standard directory for software on your OS. A description on how to do it can be
+found in the next subsection.
 
 _TrackMatcher_ is available on GitHub under the GNU general public license version 3.0:
 
@@ -29,6 +36,25 @@ on the software are also welcome.
 The _TrackMatcher_ software uses _MATLAB_ as dependency (tested against version 2016 and
 2019a) for the flight track interpolation with the PCHIP method and reading HDF4 files.
 However, PCHIP is also available in Python's SciPy package and the software should be easily adjustable to use this open source software. Pull requests with any updates are welcome.
+
+If MATLAB is not installed in the standard directory, you need to give the
+[Julia MATLAB package](https://github.com/JuliaInterop/MATLAB.jl) the MATLAB main
+folder of your installation. This is not the `bin` folder with the executable, but
+usually the folder containing the `bin` folder named after a version number or year.
+
+In order to use MATLAB with Julia, set the environment variable `MATLAB_HOME` to
+the MATLAB main folder and include the folder path in you exported `PATH` variable.
+You can simply add the following lines to your `.bashrc`, where you replace the
+path with that of your installation:
+
+```sh
+export MATLAB_HOME=/opt/MATLAB/2019b
+export PATH="$PATH:$MATLAB_HOME"
+```
+
+Further help can be directly found in the README of the
+[MATLAB package](https://github.com/JuliaInterop/MATLAB.jl).
+
 
 #### Julia packages
 

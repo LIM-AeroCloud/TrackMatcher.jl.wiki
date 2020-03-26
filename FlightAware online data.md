@@ -1,4 +1,4 @@
-# Manual / Input Data
+# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data)
 
 Motivation
 ----------

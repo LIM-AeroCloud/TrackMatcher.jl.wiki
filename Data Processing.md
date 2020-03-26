@@ -1,4 +1,4 @@
-# Manual
+# [Home](Home) / [Manual](Manual)
 
 Database overview
 -----------------

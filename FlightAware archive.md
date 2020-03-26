@@ -1,4 +1,4 @@
-# Manual / Input Data
+# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data)
 
 The FlightAware archive is stored in comma-separated `csv` files.
 Each database file consists of 16 columns as specified in the table below.  
