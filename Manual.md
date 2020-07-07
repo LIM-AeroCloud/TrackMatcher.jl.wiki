@@ -24,7 +24,7 @@ CALIPSO satellite data from the CALIOP lidar is available for free from the
 after registration and can be downloaded as `HDF4` files. The data format is
 described in the [satellite data subsection](CALIPSO-Data).
 _TrackMatcher_ considers cloud layer (`CLay`) and cloud profile (`CPro`) data,
-respectively, but only needs one or the other subset to be able to find
+respectively, but only uses one or the other subset to find
 intersections between satellite and flight trajectories.
 
 
@@ -32,28 +32,31 @@ intersections between satellite and flight trajectories.
 
 Regardless of the file format of the flight input data, each flight in a dataset
 is stored as a `FlightData` struct described in detail in the
-[data processing section](Flight-Data). Missing data are stored as `missing` of
-type `Missing` while additional data is ignored.
+[flight data section](Flight-Data). Missing data are stored as `missing` of
+type `Missing` while additional data are ignored.
 
 `FlightData` of all flights in a dataset are combined in vector and are stored
-in `FlightDB` struct with a field for every database type. Additionally, both
-`FlightData` and `FlightDB` store use `metadata` in a separate field.
+in a `FlightDB` struct with a field for every database type. Additionally, both
+`FlightData` and `FlightDB` store `metadata` in a separate field.
 
-Satellite data processing is described in detail [here](Satellite-Data). CALIOP
-cloud layer and profile data is saved in structs `CLay` and `CPro`, respectively,
-and all satellite data is combined in a `SatDB` struct also holding additional
-`DBMetadata`.
+Satellite data processing is described in detail [here](Satellite-Data). 
+Temporal and spatial information relevant for the calculation of trajectory intersections
+are stored in a `SatData`, while additional CALIOP cloud layer and profile measurements
+in the vicinity of intersections are saved in structs `CLay` and `CPro`, respectively,
+which are part of the `tracked` field in the `Intersection` struct
+(see [below](#calculation-of-intersections) and the 
+[section about `Intersection` data](Intersection-Data)).
 
 
 ### Calculation of intersections
 
-From the `FlightData` in `FlightDB` and the `CLay` or `CPro` data in `SatDB`,
-_TrackMatcher_ calculates the intersections between the satellite and flight
-trajectories. Various parameters exist, which allow a tolerance of a time delay
-between the satellite and flight overpass at the intersection, set thresholds
-for the data to consider for the calculations or control the accuracy of the
-results as a compromise of the performance of the software. All parameters that
-control the calculations are described in the [here](Intersection-Data).  
+From the `FlightData` in `FlightDB` and the `SatData`, _TrackMatcher_ calculates 
+the intersections between the satellite and flight trajectories. Various parameters 
+exist, which allow a tolerance of a time delay between the satellite overpass and 
+aircraft passage at the intersection, set thresholds for the considered data range 
+or control the accuracy of the results as a compromise of the 
+performance of the software. All parameters that control the calculations are 
+described in the [section about `Intersection` data](Intersection-Data).  
 This section also describes the output format of the `Intersection` data. Spatial
 and temporal information about intersections within the given tolerance are
 stored in a struct together with the original flight and satellite data in the

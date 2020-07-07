@@ -3,22 +3,20 @@
 Database overview
 -----------------
 
+This section explains the data handling and storage in _TrackMatcher_.
 All data from the different databases are read from the input files and stored in
-Julia structs with a unified format as depicted in the schematic below.
+Julia structs with a unified format.
 
-![Database structure](FIG/DB.jpg)
-
-Filled circles of fields in structs of the above schematic indicate that these
-fields are mandatory. They are needed to compute the intersections between flight
-and satellite trajectories.
-
-The database structs can be instantiated by handing over the data to every field.
-Simple checks will be ensured that the data is correct. However, convenience constructors
-exists to exist loading the data as explained in the following sections:
+The following subsections explain data processing of the
 
 - [Flight database](FlightDB)
-- [Satellite database](SatDB)
+- [Satellite database](SatData)
+- [Intersection data](Intersection-Data)
 
+In each subsection, schematics of the Julia structs for each data type are provided
+with the fields and data types indicated. Field names are listed with a filled circle,
+if data of that field are necessary for the processing in _TrackMatcher_. Optional data
+are marked by open circles.
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Data-Processing)  

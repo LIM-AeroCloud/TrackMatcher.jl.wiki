@@ -35,19 +35,19 @@ where
 Data Format
 -----------
 
-CALIPSO data are provided as `HDF4` files, which provide granules for each day
-in a separate folder. To read `HDF4` files, _TrackMatcher_ currently uses `MATLAB`
-and the `MATLAB` package. Therefore, a lincensed `MATLAB` needs to be installed,
-when using _TrackMatcher_.
+CALIPSO data are provided as `HDF4` files split into granules and saved to
+separate folders for each day. To read `HDF4` files, _TrackMatcher_ currently
+uses `MATLAB` and the `MATLAB` package. Therefore, a lincensed `MATLAB` version
+needs to be installed when using _TrackMatcher_.
 
 For the calculation of the intersections, only `Latitude`, `Longitude`, and the
-`Profile_UTC_Time` are needed. The occurrence of pre-existing cirrus clouds can
-be checked with the `Extinction_Coefficient_532` and the `Atmospheric_Volume_Description`
-for the `CPro` data, and the `Feature_Classification_Flags` together with the
+`Profile_UTC_Time` are needed. The occurrence of pre-existing cirrus clouds is 
+checked with the `Atmospheric_Volume_Description` at flight level for the `CPro` data, 
+and the `Feature_Classification_Flags` together with the 
 `Layer_Top_Altitude`/`Layer_Base_Altitude` for the `CLay` data.
 
-Additional CALIPSO will be stored in future versions of _TrackMatcher_ as regarded
-useful for further analysis and as time permits implementation. Current CALIPSO
+Additional CALIPSO data are stored only in the vicinity of intersections as described
+in the [overview](Overview) and [intersection](Intersection-Data) section. Current CALIPSO
 data stored are explained in detail in the [next section](Data-Processing).
 
 

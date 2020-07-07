@@ -10,8 +10,8 @@
   - [CALIPSO Data](CALIPSO-Data)
 - [Data Processing](Data-Processing)
   - [Flight Data](FlightDB)
-  - [Satellite Data](SatDB)
-- [Intersection Data](Intersection-Data)
+  - [Satellite Data](SatData)
+  - [Intersection Data](Intersection-Data)
 
 [Software Details](Software-Details-and-Adjustments)
 

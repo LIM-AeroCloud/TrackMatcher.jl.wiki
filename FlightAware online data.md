@@ -11,7 +11,7 @@ flawlessly and might need some adaption of the source code.
 
 The intention of this third database method is that tracking data from the
 [FlightAware website](https://flightaware.com) are directly copied to a text file
-and save with the `.dat` or `.txt` file extension. By doing so, data should be
+and saved with the `.dat` or `.txt` file extension. By doing so, data should be
 stored as a tab-separated table with the columns as given below.
 
 
@@ -34,9 +34,9 @@ is used for all online data files:
 [dat/txt] ..... optional file extensions
 ```
 
-Important information is obtained from the file name, which, consequently, must not
-be changed. Changing the file format, column or file names may result in
-unintentional behaviour or even failure of the programme.
+__Important information is obtained from the file name, which, consequently, must not be changed.__ 
+Changing the file format, column or file names may result in unintentional behaviour 
+or even failure of the programme.
 
 Col. # | Column name | Data type | Description
 ------:|:------------|:----------|:-----------
@@ -57,8 +57,21 @@ for lower versions, time is calculated manually from the input string.
 Further input formats
 ---------------------
 
+Different column delimiters can be used for the input text files, which will be automatically
+recognised by the file reading routine for many delimter characters. If your delimiter is
+not recognised, use the keyword argument `odelim`, when loading `FlightDB` to specify
+a `Char` or `String` as delimiter.
+
+__If your browser removes trailing whitespace upon saving, automatic delimiter recognition will fail.__
+Use the `odelim` kwarg in `FlightDB` to explicitly define tabs as delimiters, e.g. with:
+
+```julia
+FlightDB("o", "data/online", odelim = '\t')
+```
+
+
 If the web contents have been saved to Microsoft Excel files, a
-[Julia package](https://github.com/pb866/xls2txt.git) with conversion tool
+[Julia package](https://github.com/pb866/xls2txt.git) with a  conversion tool
 to read the Excel files and save the contents to text files exist. All input files
 must be pre-processed with this package before they can be used for _TrackMatcher_.  
 

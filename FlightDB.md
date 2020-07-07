@@ -8,7 +8,7 @@ the corresponding directory, where the data files are stored. You can specify no
 one or several directories for every database type. If no directory is specified,
 an empty array of `FlightData` will be saved in the respective field of `FlightDB`.
 
-Database types are specified as characters or numbers in `String` with the following
+Database types are specified as characters or numbers in a `String` with the following
 meaning:
 
 - `1` or `i`: VOLPE inventory
@@ -22,7 +22,7 @@ online data) and load the data from these files. __Therefore, it is important th
 all the files in the given directory are of the specified database type.__
 
 ```julia
-FlightDB(DBtype::String, folder::Union{String, Vector{String}}...; altmin::Int=15_000, remarks=nothing, odelim::Union{Nothing,Char,String}=nothing) -> struct FlightDB
+FlightDB(DBtype::String, folder::String...; altmin::Int=5000, remarks=nothing, odelim::Union{Nothing,Char,String}=nothing) -> struct FlightDB
 ```
 
 Vararg `folder` needs as many entries as there are characters
@@ -32,7 +32,7 @@ Optionally, you can specify a minimum threshold `altmin`, which ignores all flig
 below the given altitude in feet.  
 Delimiters of the database files are determined automatically, however, when tempering
 with the online data, which is typically stored in tab-separated text files, it can
-happen that some editors remove all whitespace at the end of the line, thus deleting
+happen that some editors remove all trailing whitespace, thus deleting
 empty columns in those files. As a consequence, tabs are not recognised as the column
 separator and must be manually specified with the kwarg `odelim`. By default,
 automatic recognition is used.
@@ -40,14 +40,17 @@ automatic recognition is used.
 Furthermore, you can attach any comments or further data to the metadata of FlightDB
 with the kwarg `remarks.`
 
-In `FlightDB`, data is stored to the fields `inventory`, `archive`, and `onlineDAta`
+In `FlightDB`, data is stored to the fields `inventory`, `archive`, and `onlineData`
 as Vectors of `FlightData`. Additional information is saved in the `metadata` as
-indicated in the [schematic](FIG/DB.jpg) of the last [section](Data-Processing).
+indicated in the schematic below.
 
-In each `FlightData` with information of the individual flights, relevant time-resolved
+In each `FlightData` with information about the individual flights, relevant time-resolved
 variables are stored in a `DataFrame` as field `data`. Relevant data regarding the
 overall information of the flight is stored in the `metadata` of `FlightData`
-as shown in the [schematic](FIG/DB.jpg) [before](Data-Processing).
+together with additional information needed to derive intersections with the satellite
+tracks.
+
+![Overview of flight data structs](FIG/FlightData.png)
 
 
 Examples
@@ -110,4 +113,4 @@ archive = FlightDB("ao", "Data/FlightAware/archive", "Data/FlightAware/online", 
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](FlightDB)  
-[⏪ Overview](Overview) | [▶ SatDB](SatDB) | [⏩ Software Details](Software-Details-and-Adjustments)
+[⏪ Overview](Overview) | [▶ SatData](SatData) | [⏩ Software Details](Software-Details-and-Adjustments)

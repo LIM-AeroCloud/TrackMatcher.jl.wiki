@@ -6,7 +6,7 @@ Software details
 
 ### Software availability and installation
 
-_TrackMatcher_ is written Julia and tested against the latest long-term support (LTS, currently version `1.0.5`) and the latest stable release (version `1.4.0` for _TrackMatcher_ version `0.1.x`). The software can be installed as unregistered Julia package with
+_TrackMatcher_ is written in Julia and tested against the latest long-term support (LTS, currently version `1.0.5`) and the latest stable release (version `1.4.2` for _TrackMatcher_ version `0.2`). The software can be installed as unregistered Julia package with
 
 ```julia
 julia> ]
@@ -24,7 +24,7 @@ _TrackMatcher_ is available on GitHub under the GNU general public license versi
 
 > https://github.com/pb866/TrackMatcher.jl.git
 
-_TrackMatcher_ is an open source project, where feature request can be made and
+_TrackMatcher_ is an open source project, where feature requests can be made and
 issues reported using the GitHub issue tracking system. Pull requests with improvements
 on the software are also welcome.
 
@@ -43,7 +43,7 @@ folder of your installation. This is not the `bin` folder with the executable, b
 usually the folder containing the `bin` folder named after a version number or year.
 
 In order to use MATLAB with Julia, set the environment variable `MATLAB_HOME` to
-the MATLAB main folder and include the folder path in you exported `PATH` variable.
+the MATLAB main folder and include the folder path in your exported `PATH` variable.
 You can simply add the following lines to your `.bashrc`, where you replace the
 path with that of your installation:
 
@@ -59,12 +59,12 @@ Further help can be directly found in the README of the
 #### Julia packages
 
 The following packages/package versions are used in _TrackMatcher_:
-- CSV (v0.5.25)
-- DataFrames (v0.20.2)
+- CSV (v0.7.1)
+- DataFrames (v0.21.4)
 - Geodesy (v0.5.0)
 - MATLAB (v0.7.3)
-- ProgressMeter (v1.2.0)
-- TimeZones (v1.0.1)
+- ProgressMeter (v1.3.1)
+- TimeZones (v1.2.0)
 
 
 Additionally, the following packages are imported from Julia Base:
@@ -87,10 +87,36 @@ _TrackMatcher_ uses CALIOP lidar measurements onboard the CALIPSO satellite as
 provided by the [AERIS/ICARE Data and Services Centre](http://www.icare.univ-lille1.fr/).
 The current version uses cloud layer and profile data (`CLay`/`CPro`) version 4.x.
 
-Currently, only latitude/longitude and time are stored in version `0.1`.
-There are switches to exclude flight data below a certain altitude threshold (15,000 ft by default), which can be useful, for example, if investigations focuses on contrail effects on cirrus clouds, which do not occur below the default threshold.
+`CLay` cloud layer data include:
+- `time` (`DateTime` in UTC)
+- `lat`/`lon` (`Vector{<:AbstractFloat}`)
+- `layer` (vector of vectors with `NamedTuple`s with `top` and `base` heights 
+  of each layer at each time step)
+- `feature` (`Vector{Vector{Symbol}}` with atmospheric conditions for each layer and time step)
+- `OD` (`Vector{Vector{<:AbstractFloat}}` with optical depth for each layer and time step)
+- `IWP` (`Vector{Vector{<:Union{Missing,<:AbstractFloat}}}` with ice water paths 
+  for each layer and time step)
+- `Ttop` (`Vector{Vector{<:AbstractFloat}}` with layer top temperatures)
+- `Htropo` (`Vector{<:AbstractFloat}` with tropopause heights)
+- `night` (`BitVector` with flags for night-time measurements)
+- `averaging` (`Vector{Vector{Int}}` with horizontal averaging in meters 
+  for each layer and time step)
 
-Further switches, e.g. for the occurrences of clouds, will be added as well as more
+`CPro` cloud profile data include:
+- `time` (`DateTime` in UTC)
+- `lat`/`lon` (`Vector{<:AbstractFloat}`)
+- `feature` (`Vector{Vector{<:Union{Missing,Symbol}}}` with atmospheric conditions 
+  for each profile height and time step)
+- `EC532` (`Vector{Vector{<:Union{Missing,<:AbstractFloat}}}` with extinction coefficient
+  at 532 nm for each profile height and time step)
+
+
+There are switches to save satellite data only in a certain height range 
+(below 15,000 meters by default) or exclude flight data below an altitude threshold
+(5,000 meters by default), which can be useful, for example, if investigations 
+focus on contrail effects on cirrus clouds.
+
+Further switches, e.g. for the occurrences of clouds, will be added along with more
 fields to store satellite and/or flight data.
 
 

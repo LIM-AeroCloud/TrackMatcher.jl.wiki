@@ -1,1 +1,1 @@
-_TrackMatcher v0.2_ wiki, last updated 26.03.2019 by Peter Bräuer ([@pb866](https://github.com/pb866))
+_TrackMatcher v0.2_ wiki, last updated 07.07.2020 by Peter Bräuer ([@pb866](https://github.com/pb866))

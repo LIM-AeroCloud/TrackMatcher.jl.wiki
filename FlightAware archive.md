@@ -18,7 +18,7 @@ Col. # | Column name | Data type | Description
   8 | Longitude | Float | Longitude in degrees of current segment
   9 | Groundspeed (knots) | Int | Groundspeed in knots of current segment
  10 | Altitude (feet) | Int | Altitude in feet of current segment
- 11 | Rate | Int | Climbing rate in <span style="color:red">feet/min</span> of current segment
+ 11 | Rate | Int | Climbing rate in feet/min of current segment
  12 | Course | Int | Heading of aircraft in degrees of current segment
  13 | Direction | String | Heading of aircraft expressed as direction in current segment
  14 | Facility Name | String | Reporting facility name
