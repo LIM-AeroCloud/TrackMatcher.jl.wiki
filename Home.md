@@ -1,8 +1,8 @@
 TrackMatcher.jl wiki
 --------------------
 
-_TrackMatcher software version 0.2.0_ is designed to find intersections between
-CALIPSO satellite and commercial aircraft flight tracks. Purpose of the software
+_TrackMatcher software version 0.5.3_ is designed to find intersections between
+two sets of trajectories. Purpose of the software
 is the investigation of aircraft contrail effects on climate and the Earth's
 radiation budget by spaceborne lidar measurements. However, the software is highly
 adaptable and suitable for finding intersections between any kind of trajectories
@@ -10,7 +10,7 @@ such as ship or cloud tracks with satellite tracks.
 
 ### Contents
 
-- [Overview](Overview) with installation guide of the software
+- [Overview](Overview) with installation guide
 - [Manual](Manual)
 - [Software Details and Adjustments](Software-Details-and-Adjustments)
 - [Authorship and Legal Information](Acknowledgements)

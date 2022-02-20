@@ -9,8 +9,9 @@ Julia structs with a unified format.
 
 The following subsections explain data processing of the
 
-- [Flight database](FlightDB)
-- [Satellite database](SatData)
+- [Flight database](FlightSet)
+- [Cloud database](CloudSet)
+- [Satellite database](SatSet)
 - [Intersection data](Intersection-Data)
 
 In each subsection, schematics of the Julia structs for each data type are provided
@@ -20,4 +21,4 @@ are marked by open circles.
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Data-Processing)  
-[⏪ Overview](Overview) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightDB](FlightDB) | [⏩ Software Details](Software-Details-and-Adjustments)
+[⏪ Overview](Overview) | [◀ CALIPSO data](CALIPSO-Data) | [▶ FlightSet](FlightSet) | [⏩ Software Details](Software-Details-and-Adjustments)

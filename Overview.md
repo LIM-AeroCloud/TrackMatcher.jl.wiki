@@ -1,4 +1,4 @@
-# [Home](Home)
+√# [Home](Home) / Overview
 
 
 Software details
@@ -6,19 +6,19 @@ Software details
 
 ### Software availability and installation
 
-_TrackMatcher_ is written in Julia and tested against the latest long-term support (LTS, currently version `1.0.5`) and the latest stable release (version `1.4.2` for _TrackMatcher_ version `0.2`). The software can be installed as unregistered Julia package with
+_TrackMatcher_ is written in Julia and tested against the latest long-term support (LTS, currently
+version `1.6.x`) and the latest stable release. The software can be installed as unregistered Julia
+package using the package manager. Prior to the _TrackMatcher_ package, the unregistered Julia
+package _PCHIP_ must be installed as part of the _TrackMatcher_ framework. _PCHIP_ handels track
+interpolation using a Piecewise Cubic Hermite Interpolating Polynomial.
 
 ```julia
 julia> ]
-pkg> add https://github.com/pb866/TrackMatcher.jl.git
-pkg> instantiate
+pkg> add https://github.com/LIM-AeroCloud/PCHIP.jl.git
+pkg> add https://github.com/LIM-AeroCloud/TrackMatcher.jl.git
 pkg> ← (backspace)
 julia> import TrackMatcher
 ```
-
-Julia needs to be linked to MATLAB, if MATLAB is not installed in the
-standard directory for software on your OS. A description on how to do it can be
-found in the next subsection.
 
 _TrackMatcher_ is available on GitHub under the GNU general public license version 3.0:
 
@@ -34,8 +34,7 @@ on the software are also welcome.
 #### External software
 
 The _TrackMatcher_ software uses _MATLAB_ as dependency (tested against version 2016 and
-2019a) for the flight track interpolation with the PCHIP method and reading HDF4 files.
-However, PCHIP is also available in Python's SciPy package and the software should be easily adjustable to use this open source software. Pull requests with any updates are welcome.
+2019a) for reading HDF4 files. Therefore, _MATLAB_ needs to be installed, when running _TrackMatcher_.
 
 If MATLAB is not installed in the standard directory, you need to give the
 [Julia MATLAB package](https://github.com/JuliaInterop/MATLAB.jl) the MATLAB main
@@ -59,18 +58,23 @@ Further help can be directly found in the README of the
 #### Julia packages
 
 The following packages/package versions are used in _TrackMatcher_:
-- CSV (v0.7.1)
-- DataFrames (v0.21.4)
-- Geodesy (v0.5.0)
-- MATLAB (v0.7.3)
-- ProgressMeter (v1.3.1)
-- TimeZones (v1.2.0)
+- CSV (v0.9.10)
+- DataFrames (v1.2.2)
+- DataStructures (v0.18.10)
+- Distances (v0.10.5)
+- IntervalArithmetic (v0.20.0)
+- IntervalRootFinding (v0.5.10)
+- MAT (v0.10.1)
+- MATLAB (v0.8.2)
+- PCHIP (v0.2.0)
+- ProgressMeter (v1.7.1)
+- TimeZones (v1.6.2)
 
 
 Additionally, the following packages are imported from Julia Base:
 - Dates
-- Statistics
 - Logging
+- Statistics
 
 
 Data Formats
@@ -92,7 +96,7 @@ The current version uses cloud layer and profile data (`CLay`/`CPro`) version 4.
 - `lat`/`lon` (`Vector{<:AbstractFloat}`)
 - `layer` (vector of vectors with `NamedTuple`s with `top` and `base` heights 
   of each layer at each time step)
-- `feature` (`Vector{Vector{Symbol}}` with atmospheric conditions for each layer and time step)
+- `atmos_state` (`Vector{Vector{Symbol}}` with atmospheric conditions for each layer and time step)
 - `OD` (`Vector{Vector{<:AbstractFloat}}` with optical depth for each layer and time step)
 - `IWP` (`Vector{Vector{<:Union{Missing,<:AbstractFloat}}}` with ice water paths 
   for each layer and time step)
@@ -105,10 +109,18 @@ The current version uses cloud layer and profile data (`CLay`/`CPro`) version 4.
 `CPro` cloud profile data include:
 - `time` (`DateTime` in UTC)
 - `lat`/`lon` (`Vector{<:AbstractFloat}`)
-- `feature` (`Vector{Vector{<:Union{Missing,Symbol}}}` with atmospheric conditions 
+- `atmos_state` (`Vector{Vector{<:Union{Missing,Symbol}}}` with atmospheric conditions 
   for each profile height and time step)
 - `EC532` (`Vector{Vector{<:Union{Missing,<:AbstractFloat}}}` with extinction coefficient
   at 532 nm for each profile height and time step)
+- `Htropo` (`Vector{<:AbstractFloat}`) with tropopause heights
+- `temp` (`Vector{<:Vector{<:Union{Missing,<:AbstractFloat}}}`) with temperature profiles
+- `pressure` (`Vector{<:Vector{<:Union{Missing,<:AbstractFloat}}}`) with pressure profiles
+- `rH` (`Vector{<:Vector{<:Union{Missing,<:AbstractFloat}}}`) with relative humidity profiles
+- `IWC` (`Vector{<:Vector{<:Union{Missing,<:AbstractFloat}}}`) with ice water content profiles
+- `deltap` (`Vector{<:Vector{<:Union{Missing,<:AbstractFloat}}}`) with Δp profiles
+- `CADscore` (`Vector{<:Vector{<:Union{Missing,Int8}}}`) with CAD score profiles
+- `night` (`BitVector`) with flags for night- (`true`) or day-time (`false`) hemisphere
 
 
 There are switches to save satellite data only in a certain height range 
@@ -135,6 +147,13 @@ by the programme.
 Despite different database formats, all flight data are stored in the same `FlightData`
 format as described in [the FlightDB section](FlightDB).
 Additional data is ignored and missing data is saved with `missing` values of data type `Missing`.
+
+### Cloud data
+
+An experimental option for cloud-track data instead of flight-track data exists. Data by 
+[Seelig et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JD035577) is
+loaded from _mat_ files and currently, only time, latitude, and longitude are used to retrieve
+intersections with CALIPSO satellite tracks.
 
 For more details about the differences in the raw data of the databases, see [here](Input=Data).
 

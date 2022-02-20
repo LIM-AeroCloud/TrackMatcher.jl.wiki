@@ -1,13 +1,14 @@
-# [Home](Home) / [Manual](Manual) / [Data Processing](Data-Processing)
+# [Home](Home) / [Manual](Manual) / [Data Processing](Data-Processing) / Intersection Data
 
 Introduction to Intersection Data
 ---------------------------------
 
 Intersections between aircraft and satellite trajectories can be calculated from
-the flight and satellite data in `FlightDB` and `SatData`, respectively, and are
-stored in a struct `Intersection`. A convenience constructor exists that calculates
-the intersections from the given data and stores relevant data for later analysis
-to the `Intersection` struct all in one step.
+the flight or cloud data and the satellite data in `FlightSet`/`CloudSet` and `SatData`, 
+respectively, and are stored in a struct `XData`. A convenience constructor 
+(`Intersection` or `XData`) exists that calculates the intersections from the given 
+data and stores relevant data for later analysis
+to the `XData` struct all in one step.
 
 Flags exist to set parameters for the calculations, compromise between accuracy
 of results and computation time, and decide on the scale of the saved data.
@@ -43,46 +44,60 @@ by the other type by setting the `savesecondsattype` to `true`.
 Calculations of the intersection data can be controlled by the following kwargs:
 
 - `maxtimediff::Int=30`
-- `flightspan::Int=0`
-- `satspan::Int=15`
+- `primspan::Int=0`
+- `secspan::Int=15`
 - `lidarrange::Tuple{Real,Real}=(15_000,-Inf)`
 - `stepwidth::Real=1000`
 - `Xradius::Real=5000`
+- `expdist::Real=Inf`
+- `atol::Real=0.1`
+- `savedir::Union{String,Bool}="abs"`
 - `remarks=nothing`
 
 The most important switch that influences the calculation of intersections between 
 the trajectories of aircrafts and satellites is the `maxtimediff` threshold. This 
 tolerance sets the maximum time difference in minutes that is allowed between the 
-aircraft passage and the satellite overpass at an intersection of trajectories.
+aircraft/cloud parcel passage and the satellite overpass at an intersection of trajectories.
 
 If an intersection is found exact temporal and spatial coordinates are saved in a
 `data` `DataFrame`.
-For a detailed analysis, the closest measured data are stored in a `tracked` `DataFrame`
-as well. For tracked `FlightData`, only the closest measurement is saved unless
-a wider range is spacified by the `flightspan` argument (saving ± additional data points).  
+For a detailed analysis, the closest measured data are stored in a `observations` `DataFrame`
+as well. For tracked `FlightData` and `CloudData`, only the closest measurement is saved unless
+a wider range is spacified by the `primspan` argument (saving ± additional data points).  
 For satellite measurements, a wider data range is already saved by default with 
 the closest CALIPSO measurement ± 15 data points (31 data points in total). 
-The range can be changed with the `satspan` kwarg. When set to `0`, only the closest 
+The range can be changed with the `secspan` kwarg. When set to `0`, only the closest 
 CALIPSO measurement will be saved.
 
-Performance can be influenced with the `stepwidth` parameter. Flight and satellite
-tracks are interpolated with MATLAB's Piecewise Cubic Hermite Interpolating Polynomial
-(`PCHIP`) method. _TrackMatcher_ uses equidistant data points from the interpolated
-tracks and finds the four points with the minimal distance. In the final step, an
-analytic solution of the intersection of the linear interpolations of the point pairs
-of each trajectory is determined.  
+Performance can be influenced with the `stepwidth` parameter. Flight, cloud, and satellite
+tracks are interpolated with the Piecewise Cubic Hermite Interpolating Polynomial
+(`PCHIP`) method. _TrackMatcher_ uses the `IntervalRootFinding` package to calculate the the roots
+in a distance function, where the distance in the `PCHIP` polynomials of two different trajectories
+reaches zero.  
 The `stepwidth` parameter is used to set the distance between the interpolated data
-points in each track. Units are in meter, but are partially converted to degrees 
-at equator (where 0.1° ≈ 11.1 km). The `stepwidth` is also used to determine
-whether a analytic solution of the four closest points was found. Only intersections
-within the `stepwidth` distance are considered a solution.
+points in each track, which is used to define the common distance function with a unified _x_ data
+(see [paper]() for more details). Units are in degrees (with 0.1° default step width).
 
-The `Xradius` is used to exclude duplicate matches of intersections. As MATLAB's 
-PCHIP method needs strictly monotonic x data, track data needs to be split in segments. 
+The `Xradius` is used to exclude duplicate matches of intersections. As the 
+PCHIP method needs strictly monotonic x data, track data need to be split in segments. 
 If an intersection is close to one of the segment bounds, it can happen that the 
 intersection is found on either side of the segment boundary within the allowed 
 precision. Therefore, only one entry with the minimum time difference is allowed 
 within an `Xradius` in meters.
+
+Over the open ocean, large data gaps can occur in the flight track data. Interpolations with the
+_PCHIP_ method are potentially more inaccurate, the further away the closest measured data point is.
+Therefore, the `expdist` parameter exists that allows to exclude intersection calculations where the
+closest observed track point in any of the trajectories is further away than the threshold given in
+meters in `expdist`.
+
+To calculate intersections, the primary flight or cloud track data are put in a bounding box and
+only segments of the secondary satellite data within this bounding box and within the time frame of
+the primary trajectory are considered. At the edges of the boxes, rounding errors can lead to
+missing intersections that would be within the bounding box. Therefore, the bound box can be
+extended by a specified amount in degrees with the `atol` parameter.
+As with the other structs, a `savedir` keyword exists that influences how file names are saved in
+the `SatSet` `metadata`.
 
 As for the database structs, any data or comments can be attached to the `metadata`
 of `Intersection` with the kwarg `remarks`.
@@ -91,7 +106,7 @@ of `Intersection` with the kwarg `remarks`.
 Format of output data
 ---------------------
 
-`Intersection` has 3 data fields `data`, `tracked`, and `accuracy`, and an additional
+`Intersection` has 3 data fields `data`, `observations`, and `accuracy`, and an additional
 `metadata` field as depicted in the schematic below. The data fields consist of a
 `DataFrame` with the contents explained in the following.
 
@@ -100,23 +115,24 @@ Format of output data
 
 ### Intersection.data
 
-Data holds the actual exact, i.e. calculated, temporal and spatial coordinates of
+Data holds the actual exact, i.e. calculated, temporal and 3-dimensional spatial coordinates of
 each intersection. Each intersection is given an `id`. Times are saved as overpass 
-time of the aircraft and the satellite at the intersection as well as time difference 
-between them. A `feature` column exists listing the condition at flight level 
+time of the aircraft/cloud and the satellite at the intersection as well as time difference 
+between them. A `atmos_state` column exists listing the condition at flight level 
 (`clear` sky or cloud/aerosol type).
 
 The following columns exist in data in the given order:
 - `id`
 - `lat`
 - `lon`
+- `alt`
 - `tdiff`
-- `tflight`
-- `tsat`
-- `feature`
+- `tprim`
+- `tsec`
+- `atmos_state`
 
 
-### Intersection.tracked
+### Intersection.observations
 
 This field holds a `DataFrame` with the same number of rows as in `Intersection.data`.
 The first column `id` is identical to `Intersection.data` to allow the connection
@@ -127,9 +143,9 @@ by the `flightspan` and `satspan` parameters, respectively.
 
 The column names and order are:
 - `id`
-- `flight`
-- `CLay`
+- `primary`
 - `CPro`
+- `CLay`
 
 
 ### Intersection.accuracy
@@ -141,10 +157,10 @@ are stored:
 
 - `id`
 - `intersection`
-- `flightcoord`
-- `satcoord`
-- `flighttime`
-- `sattime`
+- `primdist`
+- `secdist`
+- `primtime`
+- `sectime`
 
 The accuracy of the intersection calculation is stored in the `intersection` column.
 The accuracy is derived by taking the x data from the analytical solution (latitude
@@ -157,18 +173,18 @@ calculated from the interpolated flight data and the intersection calculated fro
 the interpolated sat data. It is not a proper error calculation as errors in the
 flight or sat data are not considered.
 
-The `flightcoord` and `satcoord` columns give the distance in meters between the
+The `primdist` and `secdist` columns give the distance in meters between the
 calculated intersection and the closest tracked flight coordinate or CALIPSO measurement.
 It is a measure for the reliability of intersection estimate. Over the open ocean,
 flights are sometimes not tracked for several hundred kilometers yielding a large
 uncertainty for intersections found in the middle of those untracked sections.
 
-The `flighttime` and `sattime` columns are the temporal pendants to `flightcoord`
-and `satcoord`. They define the minimum time difference between the calculated
+The `primtime` and `sectime` columns are the temporal pendants to `primdist`
+and `secdist`. They define the minimum time difference between the calculated
 time of the aircraft or satellite at the intersection and the closest measurements.
 
 
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [🔝 back to top](Intersection-Data)  
-[⏪ Overview](Overview) | [◀ SatData](SatData) | [⏩ Software Details](Software-Details-and-Adjustments)
+[⏪ Overview](Overview) | [◀ SatSet](SatSet) | [⏩ Software Details](Software-Details-and-Adjustments)

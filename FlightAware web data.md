@@ -1,7 +1,9 @@
-# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data)
+# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data) / FlightAware web data
 
-Motivation
-----------
+Web content
+-----------
+
+### Motivation
 
 As databases with tracked flight data are expensive, a third option is included
 in _TrackMatcher_, where input data can be obtained from the
@@ -15,8 +17,7 @@ and saved with the `.dat` or `.txt` file extension. By doing so, data should be
 stored as a tab-separated table with the columns as given below.
 
 
-Data Format
------------
+### Data Format
 
 FlightAware online data are stored in `.dat` or `.txt` text files with 10
 tab-separated columns as givin in the below table. The following naming convention
@@ -54,8 +55,7 @@ Col. # | Column name | Data type | Description
 for lower versions, time is calculated manually from the input string.
 
 
-Further input formats
----------------------
+### Further input formats
 
 Different column delimiters can be used for the input text files, which will be automatically
 recognised by the file reading routine for many delimter characters. If your delimiter is
@@ -86,5 +86,5 @@ checked.
 
 
 ###### Navigation
-[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-Online-Data)  
-[⏪ Overview](Overview) | [◀ FlightAware archive](FlightAware-Archive) |  [▶ CALIPSO data](CALIPSO-Data) | [⏩ Software Details](Software-Details-and-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-web-data)  
+[⏪ Overview](Overview) | [◀ FlightAware archive](FlightAware-archive) |  [▶ Cloud-Track Data](Cloud-Track-Data) | [⏩ Software Details](Software-Details-and-Adjustments)

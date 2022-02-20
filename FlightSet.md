@@ -1,35 +1,43 @@
-# [Home](Home) / [Manual](Manual) / [Data Processing](Data-Processing)
+# [Home](Home) / [Manual](Manual) / [Data Processing](Data-Processing) / FlightSet
 
 Load flight data
 ----------------
 
-Flight data is loaded to the `FlightDB` struct by specifying the database type and
+Flight data is loaded to the `FlightSet` struct by specifying the database type and
 the corresponding directory, where the data files are stored. You can specify none,
 one or several directories for every database type. If no directory is specified,
-an empty array of `FlightData` will be saved in the respective field of `FlightDB`.
+an empty array of `FlightData` will be saved in the respective field of `FlightSet`.
 
-Database types are specified as characters or numbers in a `String` with the following
-meaning:
+Data sources are specified by the keywords in keyword arguments of the constructor as given in the
+list below. The directory, in which the data for the specified source is stored, is handed over as
+string or in case of more than one directory for data of the same source as vector of strings.
 
-- `1` or `i`: VOLPE inventory
-- `2` or `a`: FlightAware archive
-- `3` or `o`: FlightAware online data
+- `volpe`: VOLPE AEDT emission and fuel consumption inventory
+- `flightaware`: FlightAware archive
+- `webdata`: FlightAware online data
 
-For each database identifier in the `String`, a directory must be passed to `FlightDB`
-as `String` in a `vararg` in the same order. `FlightDB` will search this directory
+`FlightSet` will search this directory
 and all subdirectories recursively for data files (`csv` files or text files for the
 online data) and load the data from these files. __Therefore, it is important that
 all the files in the given directory are of the specified database type.__
 
 ```julia
-FlightDB(DBtype::String, folder::String...; altmin::Int=5000, remarks=nothing, odelim::Union{Nothing,Char,String}=nothing) -> struct FlightDB
+  function FlightSet{T}(;
+    volpe::Union{String,Vector{String}}=String[],
+    flightaware::Union{String,Vector{String}}=String[],
+    webdata::Union{String,Vector{String}}=String[],
+    altmin::Real=5000,
+    odelim::Union{Nothing,Char,String}=nothing,
+    savedir::Union{String,Bool}="abs",
+    remarks=nothing
+  ) where T -> struct FlightSet{T}
 ```
 
-Vararg `folder` needs as many entries as there are characters
-(numbers `1`, `2` or `3`; or letters `i`, `a` or `o`) in `DBtype`.
+`T` is of type `Float` to specify the floating point precision of all floats in FlightSet.
+It can be ommited. By default, `T` is `Float32`.
 
 Optionally, you can specify a minimum threshold `altmin`, which ignores all flight data
-below the given altitude in feet.  
+below the given altitude in meters.  
 Delimiters of the database files are determined automatically, however, when tempering
 with the online data, which is typically stored in tab-separated text files, it can
 happen that some editors remove all trailing whitespace, thus deleting
@@ -40,17 +48,17 @@ automatic recognition is used.
 Furthermore, you can attach any comments or further data to the metadata of FlightDB
 with the kwarg `remarks.`
 
-In `FlightDB`, data is stored to the fields `inventory`, `archive`, and `onlineData`
+In `FlightSet`, data is stored to the fields `volpe`, `flightaware`, and `webdata`
 as Vectors of `FlightData`. Additional information is saved in the `metadata` as
 indicated in the schematic below.
 
 In each `FlightData` with information about the individual flights, relevant time-resolved
 variables are stored in a `DataFrame` as field `data`. Relevant data regarding the
-overall information of the flight is stored in the `metadata` of `FlightData`
+overall information of the flight are stored in the `metadata` of `FlightData`
 together with additional information needed to derive intersections with the satellite
 tracks.
 
-![Overview of flight data structs](FIG/FlightData.png)
+![Overview of flight data structs](FIG/FlightSet.png)
 
 
 Examples
@@ -81,36 +89,24 @@ Therefore, it is sufficient to use `Data/FlightAware` as directory for both
 datasets. Nevertheless, 2 entries are needed as the number of directories must
 match the characters in the string specifying the database types.  
 However, for performance reasons it can be useful to specify the subfolders
-if the remaining data folders hold a lot of subfolders and files as `FlightDB` will
+if the remaining data folders hold a lot of subfolders and files as `FlightSet` will
 search all those subfolders and files for possible data files.
 
-Thus, you can load your data with one of the following commands, the first one
-using the letter notation and minimum path requirements and the latter one using
-number notation and optimal path specifications.
+Thus, you can load your data with one of the following commands:
 
 ```julia
-data1 = FlightDB("iiao", "Data/VOLPE1", "Data/VOLPE2", "Data/FlightAware", "Data/FlightAware")
-data2 = FlightDB("1123", "Data/VOLPE1", "Data/VOLPE2", "Data/FlightAware/archive", "Data/FlightAware/online")
-```
-
-In fact, you could also mix the number and character notations, although, for clarity,
-it is advised to stick to one of the two nomenclatures. Furthermore, the order of
-directories must not be in the order of the fields in the `FlightDB` struct, it is
-only important that the order of the directories is the same as the identifiers
-in the first `String`.
-
-```julia
-data = FlightDB("o2i1", "Data/FlightAware/online", "Data/FlightAware/archive", "Data/VOLPE1", "Data/VOLPE2")
+data1 = FlightSet(volpe = ["Data/VOLPE1", "Data/VOLPE2"], flightaware = ["Data/FlightAware", "Data/FlightAware"])
+data2 = FlightSet(volpe = ["Data/VOLPE1", "Data/VOLPE2"], flightaware = "Data/FlightAware/archive", webdata = "Data/FlightAware/online")
 ```
 
 You can, of course, load only subsets and use keyword arguments to refine the
 data loading and attach comments or additional data:
 
 ```julia
-archive = FlightDB("ao", "Data/FlightAware/archive", "Data/FlightAware/online", odelim='\t', altmin=18_000, remarks="FlightAware data only")
+archive = FlightSet(flightaware = "Data/FlightAware/archive", webdata = "Data/FlightAware/online", odelim='\t', altmin=18_000, remarks="FlightAware data only")
 ```
 
 
 ###### Navigation
-[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](FlightDB)  
-[⏪ Overview](Overview) | [▶ SatData](SatData) | [⏩ Software Details](Software-Details-and-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Data Processing](Data-Processing) | [🔝 back to top](FlightSet)  
+[⏪ Overview](Overview) | [▶ CloudSet](CloudSet) | [⏩ Software Details](Software-Details-and-Adjustments)

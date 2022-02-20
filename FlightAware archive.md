@@ -1,4 +1,7 @@
-# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data)
+# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data) / FlightAware archive
+
+FlightAware archived data
+-------------------------
 
 The FlightAware archive is stored in comma-separated `csv` files.
 Each database file consists of 16 columns as specified in the table below.  
@@ -25,8 +28,10 @@ Col. # | Column name | Data type | Description
  15 | Facility Description | String | Reporting facility description
  16 | Estimated | String | Flag for estimated values (`"yes"`/`"no"`)
 
+Slightly different versions of the input files exist for different years with deviations in the
+column names and order. _TrackMatcher_ is able to acount for two different versions of the input files. 
 
 
 ###### Navigation
-[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-Archive)  
-[⏪ Overview](Overview) | [◀ VOLPE inventory](VOLPE-Inventory) | [▶ FlightAware online data](FlightAware-Online-Data) | [⏩ Software Details](Software-Details-and-Adjustments)
+[🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](FlightAware-archive)  
+[⏪ Overview](Overview) | [◀ VOLPE inventory](VOLPE-inventory) | [▶ FlightAware web data](FlightAware-web-data) | [⏩ Software Details](Software-Details-and-Adjustments)

@@ -1,8 +1,17 @@
-# [Home](Home)
+# [Home](Home) / Manual
 
 
 Data formats
 ------------
+
+### The TrackMatcher type tree
+
+All data in _TrackMatcher_ are organised in a type tree. The type tree includes input data from
+flight, cloud, and/or satellite tracks, structs for the calculated intersection data including
+spatial and temporal coordinates, observations in the vicinity of intersections and metadata about
+the accuracy of the calculations.
+
+The type tree is introduced in detail in the [next subsection](Type-Tree).
 
 ### Input data
 
@@ -16,8 +25,13 @@ subsections (follow the link):
 
 Only the last dataset is available for free. Data sheets can be copied from the
 [FlightAware website](https://flightaware.com/) and stored in tab-separated text
-files (`.dat`/`.txt`). The other datasets are delivered as comma-separated `csv`
+files (`.tsv`/`.dat`/`.txt`). The other datasets are delivered as comma-separated `csv`
 files.
+
+An experimental feature for cloud-track data by 
+[Seelig et al. (2021)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JD035577)
+is described in the [Cloud-Track Data](Cloud-Track-Data) section currently only storing time, lat,
+and lon to compute intersections without storing any additional observations in the vicinity of intersections.
 
 CALIPSO satellite data from the CALIOP lidar is available for free from the
 [AERIS/ICARE Data and Services Centre](http://www.icare.univ-lille1.fr/)
@@ -36,24 +50,27 @@ is stored as a `FlightData` struct described in detail in the
 type `Missing` while additional data are ignored.
 
 `FlightData` of all flights in a dataset are combined in vector and are stored
-in a `FlightDB` struct with a field for every database type. Additionally, both
-`FlightData` and `FlightDB` store `metadata` in a separate field.
+in a `FlightSet` struct with a field for every database type. Additionally, both
+`FlightData` and `FlightSet` store `metadata` in a separate field.
+
+Cloud data are stored in a unified `CloudData` format and data for each track are combined in a
+vector, which is stored in the field `tracks` of the `CloudSet` struct.
 
 Satellite data processing is described in detail [here](Satellite-Data). 
 Temporal and spatial information relevant for the calculation of trajectory intersections
-are stored in a `SatData`, while additional CALIOP cloud layer and profile measurements
+are stored in a `SatSet` struct, while additional CALIOP cloud layer and profile measurements
 in the vicinity of intersections are saved in structs `CLay` and `CPro`, respectively,
-which are part of the `tracked` field in the `Intersection` struct
+which are part of the `observations` field in the `Intersection` struct
 (see [below](#calculation-of-intersections) and the 
 [section about `Intersection` data](Intersection-Data)).
 
 
 ### Calculation of intersections
 
-From the `FlightData` in `FlightDB` and the `SatData`, _TrackMatcher_ calculates 
-the intersections between the satellite and flight trajectories. Various parameters 
-exist, which allow a tolerance of a time delay between the satellite overpass and 
-aircraft passage at the intersection, set thresholds for the considered data range 
+From the `FlightData` in `FlightSet` or `CloudData` in `CloudSet` and the `SatSet` data, 
+_TrackMatcher_ calculates the intersections between the satellite and flight or cloud trajectories. 
+Various parameters exist, which allow a tolerance of a time delay between the satellite overpass and 
+aircraft/cloud passage at the intersection, set thresholds for the considered data range 
 or control the accuracy of the results as a compromise of the 
 performance of the software. All parameters that control the calculations are 
 described in the [section about `Intersection` data](Intersection-Data).  
@@ -74,5 +91,5 @@ obtained intersections or post-process the data.
 
 
 ###### Navigation
-[🏠 Home](Home) | [▼ Input Data](Input-Data) | [🔝 back to top](Manual)  
-[⏪ Overview](Overview) | [▶ VOLPE inventory](VOLPE-Inventory) | [⏩ Software Details](Software-Details-and-Adjustments)
+[🏠 Home](Home) | [🔝 back to top](Manual)  
+[⏪ Overview](Overview) | [▶ Type Tree](Type-Tree) | [⏩ Software Details](Software-Details-and-Adjustments)

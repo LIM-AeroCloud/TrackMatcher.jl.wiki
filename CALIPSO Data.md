@@ -1,4 +1,4 @@
-# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data)
+# [Home](Home) / [Manual](Manual) / [Input Data](Input-Data) / CALIPSO Data
 
 Introduction
 ------------
@@ -48,10 +48,10 @@ and the `Feature_Classification_Flags` together with the
 
 Additional CALIPSO data are stored only in the vicinity of intersections as described
 in the [overview](Overview) and [intersection](Intersection-Data) section. Current CALIPSO
-data stored are explained in detail in the [next section](Data-Processing).
+data used by _TrackMatcher_ are explained in detail in the [next section](Data-Processing).
 
 
 
 ###### Navigation
 [🏠 Home](Home) | [⏫ Manual](Manual) | [▲ Input Data](Input-Data) | [🔝 back to top](CALIPSO-Data)  
-[⏪ Overview](Overview) | [◀ FlightAware online data](FlightAware-Online-Data) | [▶ Data Processing](Data-Processing) | [⏩ Software Details](Software-Details-and-Adjustments)
+[⏪ Overview](Overview) | [◀ Cloud-Track Data](Cloud-Track-Data) | [▶ Data Processing](Data-Processing) | [⏩ Software Details](Software-Details-and-Adjustments)

@@ -3,7 +3,7 @@
 Authorship
 ----------
 
-The software was written by [@pb866](https://github.com/pb866):
+The software was developed by [@pb866](https://github.com/pb866):
 
 Peter Bräuer  
 Leipzig University  
@@ -32,7 +32,7 @@ when using the software or discuss a potential co-authorship with
 [@pb866](https://github.com/pb866), when your work solely relies on the
 _TrackMatcher_ package:
 
-<span style="color:red">Bräuer et al., in preparation for GMD, 2020.</span>
+<span style="color:red">Bräuer et al., submitted GMD, 2021.</span>
 
 
 Acknowledgements

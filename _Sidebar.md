@@ -14,5 +14,9 @@
   - [Intersection Data](Intersection-Data)
 
 [Software Details](Software-Details-and-Adjustments)
+- [_TrackMatcher_ Logic](TrackMatcher-Logic)
+- [Keyword Arguments](Keyword-Arguments)
+- [Source Files](Source-Files)
+- [Dependencies](Dependencies)
 
 [Acknowledgements](Acknowledgements)
