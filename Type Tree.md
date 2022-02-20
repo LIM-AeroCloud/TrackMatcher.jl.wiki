@@ -5,7 +5,7 @@ Type tree
 
 All data in _TrackMatcher_ is organised in a type tree.
 
-![TrackMatcher type tree](FIG/TMTypetree.png)
+![TrackMatcher type tree](FIG/TMtypetree.png)
 
 In the above figure, abstract types to classify data structs are shown in dark blue and concrete
 types that store the data are given in green. For some types of data a concrete type with further
