@@ -7,7 +7,7 @@ Source Files
 
 Code in _TrackMatcher_ is structured as given in the table below. Further help for individual
 functions can be obtained from the docstrings. Docstrings can be accessed through the help menu in
-Julia by typing `? <function name>` in the REPL.
+Julia by typing `?<function name>` in the REPL.
 
 Source file | purpose | routines
 ------------|:--------|:--------
