@@ -1,4 +1,4 @@
-√# [Home](Home) / Overview
+# [Home](Home) / Overview
 
 
 Software details
