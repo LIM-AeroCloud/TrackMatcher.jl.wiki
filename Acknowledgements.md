@@ -1,4 +1,4 @@
-# [Home](Home)
+# [Home](Home) / Acknowledgements
 
 Authorship
 ----------
@@ -48,4 +48,4 @@ of the fellowship programme "Make Our Planet Great Again — German Research Ini
 
 ###### Navigation
 [🏠 Home](Home) | [🔝 back to top](Acknowledgements)  
-[⏪ Software Details](Software-Adjustments)
+[⏪ Software Details](Software-Details-and-Adjustments)

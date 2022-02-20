@@ -8,7 +8,7 @@ This sections details, how to
 - [_TrackMatcher_ logic](TrackMatcher-Logic) and initiation of _TrackMatcher_ processes
 - Use [flags/kwargs](Keyword-Arguments) to influence data import and calculations
 - Code is structured in the [source files](Source-Files)
-- [Dependent packages and Software](Dependencies)
+- [Dependent packages and software](Dependencies)
 
 
 
