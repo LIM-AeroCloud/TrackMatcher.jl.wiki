@@ -12,7 +12,7 @@ Stephanstr. 3
 04178 Leipzig  
 Germany
 
-email: peter.braeuer@uni-leipzig.de
+email: pb866.git@gmail.com
 
 
 Legal information
@@ -32,7 +32,7 @@ when using the software or discuss a potential co-authorship with
 [@pb866](https://github.com/pb866), when your work solely relies on the
 _TrackMatcher_ package:
 
-<span style="color:red">Bräuer et al., submitted GMD, 2021.</span>
+Bräuer, P. and Tesche, M.: TrackMatcher – a tool for finding intercepts in tracks of geographical positions, Geosci. Model Dev., 15, 7557–7572, https://doi.org/10.5194/gmd-15-7557-2022, 2022.
 
 
 Acknowledgements
