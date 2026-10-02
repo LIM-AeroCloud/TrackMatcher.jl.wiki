@@ -1,6 +1,8 @@
 TrackMatcher.jl wiki
 --------------------
 
+$${\color{red}\textbf{This WIKI is outdated and will be replaced by Documenter pages in the future!}}$$
+
 _TrackMatcher software version 0.5.3_ is designed to find intersections between
 two sets of trajectories. Purpose of the software
 is the investigation of aircraft contrail effects on climate and the Earth's
